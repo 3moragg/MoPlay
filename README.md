@@ -32,5 +32,5 @@ Five light and fun games on a single page, playable on phone and computer right 
 
 ## 👨‍💻 Developer
 
-- **Discord:** a.m.i00
+- **Discord:** [@a.m.i00](https://discord.com/users/879299656708915250)
 - **Instagram:** [@_m8pa](https://www.instagram.com/_m8pa/)
