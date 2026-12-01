@@ -1,43 +1,36 @@
-<div dir="rtl">
+# 🎮 MoPlay — Games by Coder Mohammed
 
-# 🎮 MoPlay — ألعاب المبرمج محمد
+Five light and fun games on a single page, playable on phone and computer right in your browser. The games are in Arabic.
 
-خمس ألعاب خفيفة وممتعة في صفحة واحدة، تشتغل على الهاتف والكمبيوتر مباشرة من المتصفح.
+### [▶️ Play Now](https://3moragg.github.io/MoPlay/)
 
-### [▶️ العب الآن](https://3moragg.github.io/MoPlay/)
+## 🕹️ Games
 
-## 🕹️ الألعاب
-
-| اللعبة | الفكرة |
+| Game | How it works |
 |---|---|
-| 🐍 الثعبان | كُل التفاح وتجنّب الجدار والصخور وذيلك |
-| 🧺 سلة الغسيل | التقط الملابس قبل ما توصل الأرض |
-| 💰 من سيربح المليون؟ | 15 سؤال من السهل للصعب مع وسائل مساعدة |
-| ✊ حجر ورقة مقص | أول من يصل إلى 5 نقاط يفوز |
-| ❌⭕ إكس أو | ضد الكمبيوتر أو لاعبَين |
+| 🐍 Snake | Eat apples and avoid the walls, rocks and your own tail |
+| 🧺 Laundry Basket | Catch the clothes before they hit the ground |
+| 💰 Who Wants to Be a Millionaire? | 15 questions from easy to hard, with lifelines |
+| ✊ Rock Paper Scissors | First to 5 points wins |
+| ❌⭕ Tic-Tac-Toe | Play against the computer or a friend |
 
-## ✨ المميزات
+## ✨ Features
 
-- 📱 تحكم باللمس ولوحة المفاتيح
-- 🎚️ ثلاثة مستويات صعوبة في الثعبان وسلة الغسيل والمليون
-- 🎨 تغيير لون الثعبان وشكله وسرعته
-- 🔊 مؤثرات صوتية يمكن إيقافها
+- 📱 Touch and keyboard controls
+- 🎚️ Three difficulty levels in Snake, Laundry Basket and Millionaire
+- 🎨 Customizable snake color, shape and speed
+- 🔊 Sound effects that can be turned off
 
-## 🎯 التحكم
+## 🎯 Controls
 
-| اللعبة | التحكم |
+| Game | Controls |
 |---|---|
-| الثعبان | الأسهم أو WASD أو السحب بالإصبع، والمسافة للإيقاف المؤقت |
-| سلة الغسيل | السحب بالإصبع أو الماوس، أو ← → أو A و D |
-| المليون | اللمس أو الأرقام 1 إلى 4 |
-| حجر ورقة مقص | اللمس أو الأرقام 1 إلى 3 |
+| Snake | Arrow keys, WASD or swipe. Space to pause |
+| Laundry Basket | Drag with finger or mouse, ← → or A and D. Space to pause |
+| Millionaire | Tap or keys 1 to 4 |
+| Rock Paper Scissors | Tap or keys 1 to 3 |
 
-## 👨‍💻 المطوّر
+## 👨‍💻 Developer
 
-محمد — [@3moragg](https://github.com/3moragg)
-
-## 📄 الحقوق
-
-© 2026 جميع الحقوق محفوظة لمحمد. لا يجوز نسخ الألعاب أو تعديلها أو إعادة نشرها أو استخدامها تجاريًا دون إذن مسبق.
-
-</div>
+- **Discord:** a.m.i00
+- **Instagram:** [@_m8pa](https://www.instagram.com/_m8pa/)
