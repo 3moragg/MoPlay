@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Games By Coder Mohammed</title>
+<title>MoPlay</title>
 <style>
 :root {
   --bg: #0b0e14;
@@ -12,23 +12,17 @@
   --line: #232d42;
   --primary: #2563eb;
   --primary-hover: #1d4ed8;
-  --accent: #38bdf8;
   --text: #f1f5f9;
   --muted: #94a3b8;
-  --win: #22c55e;
   --lose: #ef4444;
   --radius: 12px;
   --sidebar-w: 220px;
 }
 * { box-sizing: border-box; }
 html, body {
-  margin: 0;
-  padding: 0;
-  background: var(--bg);
-  color: var(--text);
+  margin: 0; padding: 0; background: var(--bg); color: var(--text);
   font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, system-ui, sans-serif;
-  line-height: 1.5;
-  overflow-x: hidden;
+  line-height: 1.5; overflow-x: hidden;
 }
 body.modal-open { overflow: hidden; }
 body.modal-open .shell { pointer-events: none; filter: blur(2px); user-select: none; }
@@ -36,359 +30,82 @@ a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 
-/* Header */
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  height: 60px;
-  background: rgba(11, 14, 20, 0.94);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 14px;
+  position: sticky; top: 0; z-index: 40; height: 60px;
+  background: rgba(11, 14, 20, 0.94); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 10px; padding: 0 14px;
 }
-.menu-toggle {
-  display: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 9px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  font-size: 1.1rem;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: var(--primary);
-  display: grid;
-  place-items: center;
-  font-size: 0.95rem;
-}
-.search-box {
-  flex: 1;
-  max-width: 440px;
-  margin-inline: auto;
-}
-.search-box input {
-  width: 100%;
-  height: 38px;
-  border-radius: 9px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  padding: 0 12px;
-  outline: none;
-}
-.search-box input:focus { border-color: var(--primary); }
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-shrink: 0;
-}
+.menu-toggle { display: none; width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; white-space: nowrap; }
+.brand-mark { width: 34px; height: 34px; border-radius: 9px; background: var(--primary); display: grid; place-items: center; font-size: 0.95rem; }
+.search-box { flex: 1; max-width: 440px; margin-inline: auto; }
+.search-box input { width: 100%; height: 38px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); padding: 0 12px; outline: none; }
+.top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
 .tbtn, .lang-select {
-  height: 36px;
-  border-radius: 9px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  padding: 0 11px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
+  height: 36px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface);
+  padding: 0 11px; font-size: 0.88rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
 }
-.tbtn:hover, .lang-select:hover { border-color: var(--primary); background: var(--surface-2); }
 .tbtn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-.tbtn.primary:hover { background: var(--primary-hover); }
-.avatar-dot {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--primary);
-  display: grid;
-  place-items: center;
-  font-size: 0.72rem;
-  overflow: hidden;
-}
+.avatar-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--primary); display: grid; place-items: center; font-size: 0.72rem; overflow: hidden; }
 .avatar-dot img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Shell */
-.shell {
-  display: grid;
-  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-  min-height: calc(100vh - 60px);
-}
+.shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: calc(100vh - 60px); }
 .sidebar {
-  position: sticky;
-  top: 60px;
-  height: calc(100vh - 60px);
-  background: var(--surface);
-  border-inline-end: 1px solid var(--line);
-  padding: 12px 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  overflow-y: auto;
+  position: sticky; top: 60px; height: calc(100vh - 60px);
+  background: var(--surface); border-inline-end: 1px solid var(--line);
+  padding: 12px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; overflow-y: auto;
 }
 .nav-group { display: flex; flex-direction: column; gap: 4px; }
-.nav-btn {
-  width: 100%;
-  text-align: start;
-  border: 1px solid transparent;
-  background: transparent;
-  border-radius: 9px;
-  padding: 9px 11px;
-  font-weight: 700;
-  font-size: 0.92rem;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.nav-btn:hover { background: var(--surface-2); }
-.nav-btn.active {
-  background: rgba(37, 99, 235, 0.16);
-  border-color: rgba(56, 189, 248, 0.35);
-  color: #fff;
-}
-.side-meta {
-  border-top: 1px solid var(--line);
-  padding-top: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.side-link {
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  font-size: 0.84rem;
-  font-weight: 700;
-  text-align: start;
-}
-.side-link:hover { border-color: var(--primary); }
+.nav-btn { width: 100%; text-align: start; border: 1px solid transparent; background: transparent; border-radius: 9px; padding: 9px 11px; font-weight: 700; }
+.nav-btn.active { background: rgba(37, 99, 235, 0.16); border-color: rgba(56, 189, 248, 0.35); }
+.side-meta { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.side-link { padding: 8px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); font-size: 0.84rem; font-weight: 700; text-align: start; }
 
-/* Main */
-.main {
-  padding: 16px 18px 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-}
-.progress-bar-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.progress-bar-card b { font-size: 1rem; }
+.main { padding: 16px 18px 28px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.progress-bar-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .progress-bar-card small { color: var(--muted); display: block; }
-.progress-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
+.progress-actions { display: flex; gap: 8px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; }
 .section-head h1 { margin: 0; font-size: 1.25rem; font-weight: 800; }
 .section-head span { color: var(--muted); font-size: 0.9rem; }
 
-.games-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 12px;
-}
-.game-card {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: var(--radius);
-  padding: 0;
-  text-align: start;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.14s ease, border-color 0.14s ease;
-}
-.game-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-.thumb-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  background: #090d16;
-  overflow: hidden;
-}
+.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.game-card { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: 0; text-align: start; overflow: hidden; display: flex; flex-direction: column; }
+.game-card:hover { border-color: var(--primary); }
+.thumb-wrap { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #090d16; overflow: hidden; }
 .thumb-wrap canvas { width: 100%; height: 100%; display: block; }
-.star-pill {
-  position: absolute;
-  top: 8px;
-  inset-inline-start: 8px;
-  background: rgba(11, 14, 20, 0.85);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 2px 8px;
-  font-size: 0.76rem;
-  color: #facc15;
-  font-weight: 700;
-}
-.card-body {
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.card-body b { font-size: 0.98rem; font-weight: 800; }
-.card-body small { color: var(--muted); font-size: 0.8rem; }
+.star-pill { position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(11, 14, 20, 0.85); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; font-size: 0.76rem; color: #facc15; font-weight: 700; }
+.card-body { padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-/* Player */
 .player-view { display: none; flex-direction: column; gap: 12px; }
 .player-view.active { display: flex; }
-.player-toolbar {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.stage {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 18px;
-  min-height: 430px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-}
-.game-canvas {
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: #070a10;
-  max-width: 100%;
-  touch-action: none;
-}
-.mini-grid {
-  display: grid;
-  gap: 8px;
-  width: 100%;
-  max-width: 360px;
-}
-.mini-grid button {
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  font-weight: 800;
-}
-.mini-grid button:hover { border-color: var(--primary); }
+.player-toolbar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-height: 430px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.game-canvas { border-radius: 10px; border: 1px solid var(--line); background: #070a10; max-width: 100%; touch-action: none; }
+.mini-grid { display: grid; gap: 8px; width: 100%; max-width: 380px; }
+.mini-grid button { padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-weight: 800; }
+.tile-2048 { height: 68px; border-radius: 10px; border: 1px solid var(--line); display: grid; place-items: center; font-weight: 800; background: var(--bg); }
 
-/* Footer */
-.footer {
-  margin-top: auto;
-  padding: 14px 18px;
-  border-top: 1px solid var(--line);
-  background: var(--surface);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: 0.86rem;
-  color: var(--muted);
-}
-.footer-links { display: flex; gap: 12px; flex-wrap: wrap; }
-.footer-links a, .footer-links button {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--text);
-  font-weight: 700;
-}
+.footer { margin-top: auto; padding: 14px 18px; border-top: 1px solid var(--line); background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted); }
+.footer-links { display: flex; gap: 12px; }
+.footer-links a, .footer-links button { background: none; border: none; padding: 0; color: var(--text); font-weight: 700; }
 
-/* Modals */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(2, 6, 15, 0.78);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
+.modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(2, 6, 15, 0.78); display: none; align-items: center; justify-content: center; padding: 16px; }
 .modal-backdrop.open { display: flex; }
-.modal-card {
-  width: 100%;
-  max-width: 440px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-height: 88vh;
-  overflow-y: auto;
-}
+.modal-card { width: 100%; max-width: 470px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 88vh; overflow-y: auto; }
 .modal-head { display: flex; align-items: center; justify-content: space-between; }
 .modal-head h3 { margin: 0; font-size: 1.1rem; }
 .field { display: flex; flex-direction: column; gap: 5px; }
-.field input, .field textarea {
-  border-radius: 9px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  padding: 9px 11px;
-}
+.field input, .field textarea { border-radius: 9px; border: 1px solid var(--line); background: var(--bg); padding: 9px 11px; }
 .stars-row { display: flex; gap: 6px; font-size: 1.6rem; justify-content: center; }
-.stars-row button { background: none; border: none; color: #475569; padding: 0 3px; }
+.stars-row button { background: none; border: none; color: #475569; }
 .stars-row button.on { color: #facc15; }
-.badge-owner {
-  background: rgba(37, 99, 235, 0.22);
-  color: #93c5fd;
-  border: 1px solid rgba(59, 130, 246, 0.45);
-  border-radius: 999px;
-  padding: 2px 8px;
-  font-size: 0.74rem;
-  font-weight: 800;
-}
+.review-item { border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
 
 @media (max-width: 860px) {
   .menu-toggle { display: inline-grid; place-items: center; }
   .shell { grid-template-columns: 1fr; }
-  .sidebar {
-    position: fixed;
-    inset-inline-start: 0;
-    top: 60px;
-    z-index: 50;
-    transform: translateX(100%);
-    transition: transform 0.2s ease;
-  }
+  .sidebar { position: fixed; inset-inline-start: 0; top: 60px; z-index: 50; transform: translateX(100%); transition: transform 0.2s ease; }
   html[dir="ltr"] .sidebar { transform: translateX(-100%); }
   .sidebar.open { transform: translateX(0); }
 }
@@ -396,36 +113,17 @@ button { cursor: pointer; }
 </head>
 <body>
 <header class="topbar">
-  <button class="menu-toggle" id="menuToggle" type="button" aria-label="القائمة">☰</button>
-  <a class="brand" href="#home" id="brandHome">
-    <span class="brand-mark">GM</span>
-    <span>Games By Coder Mohammed</span>
-  </a>
-  <div class="search-box">
-    <input id="searchInput" type="search" placeholder="ابحث عن لعبة..." aria-label="ابحث عن لعبة">
-  </div>
+  <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+  <a class="brand" href="#home" id="brandHome"><span class="brand-mark">MP</span><span>MoPlay</span></a>
+  <div class="search-box"><input id="searchInput" type="search" placeholder="ابحث عن لعبة..."></div>
   <div class="top-actions">
-    <select class="lang-select" id="langSelect" aria-label="Language">
+    <select class="lang-select" id="langSelect">
       <option value="ar">العربية</option>
       <option value="en">English</option>
-      <option value="fr">Français</option>
-      <option value="es">Español</option>
-      <option value="de">Deutsch</option>
-      <option value="tr">Türkçe</option>
-      <option value="ru">Русский</option>
-      <option value="pt">Português</option>
-      <option value="it">Italiano</option>
-      <option value="zh">中文</option>
-      <option value="ja">日本語</option>
-      <option value="ko">한국어</option>
-      <option value="hi">हिन्दी</option>
     </select>
     <button class="tbtn" id="muteBtn" type="button">الصوت: يعمل</button>
     <button class="tbtn" id="starsBtn" type="button">★ <span id="headerStars">0/48</span></button>
-    <button class="tbtn primary" id="accountBtn" type="button">
-      <span class="avatar-dot" id="headerAvatar">U</span>
-      <span id="accountLabel">تسجيل الدخول</span>
-    </button>
+    <button class="tbtn primary" id="accountBtn" type="button"><span class="avatar-dot" id="headerAvatar">U</span><span id="accountLabel">تسجيل الدخول</span></button>
     <button class="tbtn" id="rateBtn" type="button">تقييم</button>
   </div>
 </header>
@@ -441,6 +139,7 @@ button { cursor: pointer; }
       <button class="nav-btn" data-cat="two" type="button">لاعبان</button>
     </nav>
     <div class="side-meta">
+      <button class="side-link" id="ownerReviewsSideBtn" type="button" style="display:none;">سجل التقييمات (المطوّر)</button>
       <a class="side-link" href="https://3moragg.github.io/" target="_blank" rel="noopener noreferrer">تواصل مع المطور</a>
       <a class="side-link" href="https://github.com/3moragg" target="_blank" rel="noopener noreferrer">حساب GitHub</a>
       <button class="side-link" id="sideCopyBtn" type="button">حقوق الطبع والنشر</button>
@@ -450,20 +149,13 @@ button { cursor: pointer; }
   <main class="main">
     <div id="catalogView">
       <section class="progress-bar-card">
-        <div>
-          <small>تقدّمك في البوابة</small>
-          <b id="rankSummary">مبتدئ · 0/48 نجمة</b>
-        </div>
+        <div><small>تقدّمك في MoPlay</small><b id="rankSummary">مبتدئ · 0/48 نجمة</b></div>
         <div class="progress-actions">
           <button class="tbtn" id="hubBtn" type="button">سجل الإنجازات</button>
           <button class="tbtn primary" id="randomBtn" type="button">لعبة عشوائية</button>
         </div>
       </section>
-
-      <div class="section-head">
-        <h1 id="catTitle">كل الألعاب</h1>
-        <span id="gamesCount">16 لعبة</span>
-      </div>
+      <div class="section-head"><h1 id="catTitle">كل الألعاب</h1><span id="gamesCount">16 لعبة</span></div>
       <div class="games-grid" id="gamesGrid"></div>
     </div>
 
@@ -483,7 +175,7 @@ button { cursor: pointer; }
     </section>
 
     <footer class="footer">
-      <span>© 2026 محمد · جميع الحقوق محفوظة</span>
+      <span>© 2026 MoPlay · محمد · جميع الحقوق محفوظة</span>
       <div class="footer-links">
         <a href="https://3moragg.github.io/" target="_blank" rel="noopener noreferrer">تواصل مع المطور</a>
         <a href="https://github.com/3moragg" target="_blank" rel="noopener noreferrer">حساب GitHub</a>
@@ -493,486 +185,208 @@ button { cursor: pointer; }
   </main>
 </div>
 
-<!-- Account / Profile Modal -->
-<div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accTitle">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3 id="accTitle">حساب اللاعب</h3>
-      <button class="tbtn" data-close="accountModal" type="button">✕</button>
-    </div>
-    <div id="accountBody"></div>
-  </div>
-</div>
-
-<!-- Rating Modal -->
-<div class="modal-backdrop" id="rateModal" role="dialog" aria-modal="true" aria-labelledby="rateTitle">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3 id="rateTitle">قيّم البوابة</h3>
-      <button class="tbtn" data-close="rateModal" type="button">✕</button>
-    </div>
-    <div class="stars-row" id="rateStars">
-      <button type="button" data-v="1">★</button>
-      <button type="button" data-v="2">★</button>
-      <button type="button" data-v="3">★</button>
-      <button type="button" data-v="4">★</button>
-      <button type="button" data-v="5">★</button>
-    </div>
-    <div class="field">
-      <label for="rateComment">تعليقك (يُحفظ محلياً)</label>
-      <textarea id="rateComment" rows="3" maxlength="300"></textarea>
-    </div>
-    <button class="tbtn primary" id="saveRateBtn" type="button">حفظ التقييم</button>
-    <small id="rateStatus" style="color:var(--muted);"></small>
-  </div>
-</div>
-
-<!-- Hub / Achievements Modal -->
-<div class="modal-backdrop" id="hubModal" role="dialog" aria-modal="true" aria-labelledby="hubTitle">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3 id="hubTitle">سجل الإنجازات</h3>
-      <button class="tbtn" data-close="hubModal" type="button">✕</button>
-    </div>
-    <div id="hubList"></div>
-  </div>
-</div>
-
-<!-- Copyright Modal -->
-<div class="modal-backdrop" id="copyModal" role="dialog" aria-modal="true" aria-labelledby="copyTitle">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3 id="copyTitle">حقوق الطبع والنشر</h3>
-      <button class="tbtn" data-close="copyModal" type="button">✕</button>
-    </div>
-    <p style="margin:0;">بوابة <strong>Games By Coder Mohammed</strong> من تطوير محمد. تُحفظ النتائج والإعدادات محلياً في متصفحك.</p>
-    <p style="margin:0;color:var(--muted);">© 2026 جميع الحقوق محفوظة.</p>
-  </div>
-</div>
+<div class="modal-backdrop" id="accountModal"><div class="modal-card"><div class="modal-head"><h3 id="accTitle">حساب اللاعب</h3><button class="tbtn" data-close="accountModal" type="button">✕</button></div><div id="accountBody"></div></div></div>
+<div class="modal-backdrop" id="rateModal"><div class="modal-card"><div class="modal-head"><h3>قيّم MoPlay</h3><button class="tbtn" data-close="rateModal" type="button">✕</button></div><div class="stars-row" id="rateStars"><button type="button" data-v="1">★</button><button type="button" data-v="2">★</button><button type="button" data-v="3">★</button><button type="button" data-v="4">★</button><button type="button" data-v="5">★</button></div><div class="field"><label for="rateComment">تعليقك</label><textarea id="rateComment" rows="3"></textarea></div><button class="tbtn primary" id="saveRateBtn" type="button">إرسال التقييم</button><small id="rateStatus" style="color:var(--muted);"></small></div></div>
+<div class="modal-backdrop" id="reviewsModal"><div class="modal-card"><div class="modal-head"><h3>التقييمات الواردة</h3><button class="tbtn" data-close="reviewsModal" type="button">✕</button></div><div id="reviewsStats" style="color:var(--muted);"></div><div id="reviewsList"></div><button class="tbtn" id="clearReviewsBtn" type="button">مسح التقييمات</button></div></div>
+<div class="modal-backdrop" id="hubModal"><div class="modal-card"><div class="modal-head"><h3>سجل الإنجازات</h3><button class="tbtn" data-close="hubModal" type="button">✕</button></div><div id="hubList"></div></div></div>
+<div class="modal-backdrop" id="copyModal"><div class="modal-card"><div class="modal-head"><h3>حقوق الطبع والنشر</h3><button class="tbtn" data-close="copyModal" type="button">✕</button></div><p style="margin:0;">MoPlay · © 2026 محمد.</p></div></div>
 
 <script>
 (function() {
-  const GAMES = [
-    { id: "snake", cat: "arcade", ar: "الثعبان", en: "Snake", targets: [10, 25, 50] },
-    { id: "laundry", cat: "arcade", ar: "سلة الغسيل", en: "Laundry Catch", targets: [10, 20, 30] },
-    { id: "million", cat: "brain", ar: "من سيربح المليون", en: "Millionaire", targets: [5, 10, 15] },
-    { id: "rps", cat: "two", ar: "حجر ورقة مقص", en: "RPS", targets: [5, 15, 30] },
-    { id: "xo", cat: "two", ar: "إكس أو", en: "Tic-Tac-Toe", targets: [3, 10, 20] },
-    { id: "mem", cat: "brain", ar: "الذاكرة", en: "Memory", targets: [30, 100, 200] },
-    { id: "n48", cat: "puzzle", ar: "2048", en: "2048", targets: [500, 2000, 8000] },
-    { id: "mole", cat: "arcade", ar: "اضرب الخلد", en: "Whack-a-Mole", targets: [100, 200, 300] },
-    { id: "simon", cat: "brain", ar: "تذكّر الألوان", en: "Simon", targets: [5, 8, 12] },
-    { id: "math", cat: "brain", ar: "الحساب السريع", en: "Quick Math", targets: [50, 200, 500] },
-    { id: "bird", cat: "arcade", ar: "الطائر", en: "Flappy Bird", targets: [5, 15, 30] },
-    { id: "brick", cat: "arcade", ar: "كسر الطوب", en: "Brick Breaker", targets: [50, 150, 300] },
-    { id: "mine", cat: "puzzle", ar: "كاسح الألغام", en: "Minesweeper", targets: [20, 50, 150] },
-    { id: "odd", cat: "puzzle", ar: "أوجد المختلف", en: "Find Odd", targets: [50, 150, 300] },
-    { id: "pop", cat: "puzzle", ar: "فقاعات الألوان", en: "Color Pop", targets: [100, 300, 600] },
-    { id: "color", cat: "new", ar: "تحدي الألوان", en: "Color Match", targets: [50, 150, 300] }
+  var GAMES = [
+    { id:"snake", cat:"arcade", ar:"الثعبان", en:"Snake", targets:[10,25,50] },
+    { id:"laundry", cat:"arcade", ar:"سلة الغسيل", en:"Laundry Catch", targets:[10,20,30] },
+    { id:"million", cat:"brain", ar:"من سيربح المليون", en:"Millionaire", targets:[5,10,15] },
+    { id:"rps", cat:"two", ar:"حجر ورقة مقص", en:"RPS", targets:[5,15,30] },
+    { id:"xo", cat:"two", ar:"إكس أو", en:"Tic-Tac-Toe", targets:[3,10,20] },
+    { id:"mem", cat:"brain", ar:"الذاكرة", en:"Memory", targets:[30,100,200] },
+    { id:"n48", cat:"puzzle", ar:"2048", en:"2048", targets:[500,2000,8000] },
+    { id:"mole", cat:"arcade", ar:"اضرب الخلد", en:"Whack-a-Mole", targets:[100,200,300] },
+    { id:"simon", cat:"brain", ar:"تذكّر الألوان", en:"Simon", targets:[5,8,12] },
+    { id:"math", cat:"brain", ar:"الحساب السريع", en:"Quick Math", targets:[50,200,500] },
+    { id:"bird", cat:"arcade", ar:"الطائر", en:"Flappy Bird", targets:[5,15,30] },
+    { id:"brick", cat:"arcade", ar:"كسر الطوب", en:"Brick Breaker", targets:[50,150,300] },
+    { id:"mine", cat:"puzzle", ar:"كاسح الألغام", en:"Minesweeper", targets:[20,50,150] },
+    { id:"odd", cat:"puzzle", ar:"أوجد المختلف", en:"Find Odd", targets:[50,150,300] },
+    { id:"pop", cat:"puzzle", ar:"فقاعات الألوان", en:"Color Pop", targets:[100,300,600] },
+    { id:"color", cat:"new", ar:"تحدي الألوان", en:"Color Match", targets:[50,150,300] }
   ];
+  var OWNER_USER = "3mora", OWNER_PASS = "3mora2026";
+  var currentCat = "all", currentLang = "ar", muted = false, activeGame = null, cleanupGame = null, pausedByModal = false;
+  var $ = function(id) { return document.getElementById(id); };
 
-  const I18N = {
-    ar: { dir: "rtl", search: "ابحث عن لعبة...", login: "تسجيل الدخول", rate: "تقييم", unit: "لعبة", back: "العودة للرئيسية", restart: "إعادة", soundOn: "الصوت: يعمل", soundOff: "الصوت: مكتوم", cats: { all: "كل الألعاب", new: "الجديد", arcade: "أركيد", puzzle: "ألغاز", brain: "ذكاء", two: "لاعبان" } },
-    en: { dir: "ltr", search: "Search games...", login: "Sign In", rate: "Rate", unit: "games", back: "Back to Home", restart: "Restart", soundOn: "Sound: On", soundOff: "Sound: Muted", cats: { all: "All Games", new: "New", arcade: "Arcade", puzzle: "Puzzle", brain: "Brain", two: "2 Players" } }
-  };
+  function lsGet(k) { try { return localStorage.getItem(k); } catch(e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch(e) {} }
+  function getBest(id) { return Number(lsGet("mp-best-" + id) || 0); }
+  function setBest(id, v) { if (v > getBest(id)) lsSet("mp-best-" + id, String(v)); }
+  function getStars(g) { var b = getBest(g.id); return g.targets.filter(function(t){ return b >= t; }).length; }
+  function getTotalStars() { return GAMES.reduce(function(a,g){ return a + getStars(g); }, 0); }
+  function getUser() { try { return JSON.parse(lsGet("mp-user") || "null"); } catch(e) { return null; } }
+  function saveUser(u) { lsSet("mp-user", JSON.stringify(u)); syncAccount(); }
+  function isOwner() { var u = getUser(); return Boolean(u && u.role === "owner"); }
+  function getReviews() { try { return JSON.parse(lsGet("mp-reviews") || "[]"); } catch(e) { return []; } }
 
-  const OWNER_USER = "3mora";
-  const OWNER_PASS = "3mora2026";
-
-  let currentCat = "all";
-  let currentLang = localStorage.getItem("gm-lang") || "ar";
-  let muted = localStorage.getItem("gm-muted") === "1";
-  let activeGame = null;
-  let cleanupGame = null;
-  let pausedByModal = false;
-
-  const $ = (id) => document.getElementById(id);
-
-  function getBest(id) { return Number(localStorage.getItem("gm-best-" + id) || 0); }
-  function setBest(id, val) {
-    const prev = getBest(id);
-    if (val > prev) localStorage.setItem("gm-best-" + id, String(val));
-  }
-  function getStars(game) {
-    const b = getBest(game.id);
-    return game.targets.filter((t) => b >= t).length;
-  }
-  function getTotalStars() {
-    return GAMES.reduce((acc, g) => acc + getStars(g), 0);
-  }
-  function getRank(stars) {
-    if (stars >= 42) return "ملك الألعاب";
-    if (stars >= 24) return "أسطورة";
-    if (stars >= 12) return "محترف";
-    if (stars >= 4) return "لاعب";
-    return "مبتدئ";
+  function syncAccount() {
+    var u = getUser();
+    $("ownerReviewsSideBtn").style.display = isOwner() ? "block" : "none";
+    $("accountLabel").textContent = u ? (u.name + (u.role === "owner" ? " ★" : "")) : (currentLang === "ar" ? "تسجيل الدخول" : "Sign In");
+    $("headerAvatar").innerHTML = (u && u.avatar) ? '<img src="'+u.avatar+'">' : (u ? u.name.slice(0,1).toUpperCase() : "U");
   }
 
-  function getUser() {
-    try { return JSON.parse(localStorage.getItem("gm-user") || "null"); } catch (e) { return null; }
-  }
-  function saveUser(u) {
-    localStorage.setItem("gm-user", JSON.stringify(u));
-    syncAccountUI();
-  }
-
-  function syncAccountUI() {
-    const u = getUser();
-    const d = I18N[currentLang] || I18N.en;
-    const label = $("accountLabel");
-    const av = $("headerAvatar");
-    if (!u) {
-      label.textContent = d.login;
-      av.innerHTML = "U";
-      return;
-    }
-    label.textContent = u.name + (u.role === "owner" ? " ★" : "");
-    if (u.avatar) av.innerHTML = '<img src="' + u.avatar + '" alt="">';
-    else av.innerHTML = (u.name || "U").slice(0, 1).toUpperCase();
-  }
-
-  function openModal(id) {
-    $(id).classList.add("open");
-    document.body.classList.add("modal-open");
-    pausedByModal = true;
-  }
+  function openModal(id) { $(id).classList.add("open"); document.body.classList.add("modal-open"); pausedByModal = true; }
   function closeModal(id) {
     $(id).classList.remove("open");
-    const anyOpen = document.querySelector(".modal-backdrop.open");
-    if (!anyOpen) {
-      document.body.classList.remove("modal-open");
-      pausedByModal = false;
-    }
+    if (!document.querySelector(".modal-backdrop.open")) { document.body.classList.remove("modal-open"); pausedByModal = false; }
   }
-  document.querySelectorAll("[data-close]").forEach((btn) => {
-    btn.addEventListener("click", () => closeModal(btn.dataset.close));
-  });
-  document.querySelectorAll(".modal-backdrop").forEach((bd) => {
-    bd.addEventListener("click", (e) => { if (e.target === bd) closeModal(bd.id); });
-  });
+  document.querySelectorAll("[data-close]").forEach(function(b){ b.onclick = function(){ closeModal(b.dataset.close); }; });
 
-  function renderAccountModal(ownerMode) {
-    const u = getUser();
-    const body = $("accountBody");
+  function renderAccount(ownerMode) {
+    var u = getUser(), body = $("accountBody");
     if (u && !ownerMode) {
-      body.innerHTML = `
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div class="avatar-dot" style="width:48px;height:48px;font-size:1.1rem;">${u.avatar ? '<img src="'+u.avatar+'">' : (u.name||"U").slice(0,1)}</div>
-          <div>
-            <b>${u.name}</b>
-            ${u.role === "owner" ? '<span class="badge-owner">المطوّر المالك</span>' : '<small style="display:block;color:var(--muted);">لاعب عادي</small>'}
-          </div>
-        </div>
-        <div class="field"><label>الاسم</label><input id="profName" value="${u.name || ""}"></div>
-        <div class="field"><label>نبذة</label><textarea id="profBio" rows="2">${u.bio || ""}</textarea></div>
-        <div class="field"><label>تغيير الصورة الشخصية</label><input id="profFile" type="file" accept="image/*"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="tbtn primary" id="saveProfBtn" type="button">حفظ التعديلات</button>
-          <button class="tbtn" id="logoutBtn" type="button">تسجيل الخروج</button>
-        </div>
-      `;
-      $("saveProfBtn").onclick = () => {
-        const nextName = $("profName").value.trim() || u.name;
-        const nextBio = $("profBio").value.trim();
-        const file = $("profFile").files[0];
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = () => { saveUser({ ...u, name: nextName, bio: nextBio, avatar: reader.result }); closeModal("accountModal"); };
-          reader.readAsDataURL(file);
-        } else {
-          saveUser({ ...u, name: nextName, bio: nextBio });
-          closeModal("accountModal");
-        }
+      body.innerHTML = '<div><b>'+u.name+'</b></div><div class="field"><label>الاسم</label><input id="profName" value="'+u.name+'"></div><div class="field"><label>الصورة</label><input id="profFile" type="file" accept="image/*"></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="tbtn primary" id="saveProf" type="button">حفظ</button>'+(u.role==="owner"?'<button class="tbtn" id="openRev" type="button">التقييمات ('+getReviews().length+')</button>':'')+'<button class="tbtn" id="logoutBtn" type="button">خروج</button></div>';
+      $("saveProf").onclick = function() {
+        var name = $("profName").value.trim() || u.name, f = $("profFile").files[0];
+        if (f) { var r = new FileReader(); r.onload = function(){ saveUser({name:name,role:u.role,avatar:r.result}); closeModal("accountModal"); }; r.readAsDataURL(f); }
+        else { saveUser({name:name,role:u.role,avatar:u.avatar}); closeModal("accountModal"); }
       };
-      $("logoutBtn").onclick = () => { localStorage.removeItem("gm-user"); syncAccountUI(); renderAccountModal(false); };
+      if ($("openRev")) $("openRev").onclick = function(){ closeModal("accountModal"); openReviews(); };
+      $("logoutBtn").onclick = function(){ lsSet("mp-user",""); syncAccount(); renderAccount(false); };
       return;
     }
-
     if (ownerMode) {
-      body.innerHTML = `
-        <p style="margin:0;color:var(--muted);font-size:0.88rem;">دخول المطوّر مخصص للمالك فقط.</p>
-        <div class="field"><label>اسم المستخدم</label><input id="ownerUser" placeholder="3mora"></div>
-        <div class="field"><label>الرمز السري</label><input id="ownerPass" type="password"></div>
-        <button class="tbtn primary" id="ownerLoginBtn" type="button">دخول المطوّر</button>
-        <button class="tbtn" id="backPlayerBtn" type="button">العودة لحساب لاعب</button>
-        <small id="ownerErr" style="color:var(--lose);"></small>
-      `;
-      $("ownerLoginBtn").onclick = () => {
-        if ($("ownerUser").value.trim() === OWNER_USER && $("ownerPass").value === OWNER_PASS) {
-          saveUser({ name: "Mohammed", role: "owner", bio: "Coder Mohammed" });
-          closeModal("accountModal");
-        } else {
-          $("ownerErr").textContent = "بيانات الدخول غير صحيحة.";
-        }
-      };
-      $("backPlayerBtn").onclick = () => renderAccountModal(false);
+      body.innerHTML = '<div class="field"><label>اسم المستخدم</label><input id="owU" placeholder="3mora"></div><div class="field"><label>الرمز السري</label><input id="owP" type="password"></div><button class="tbtn primary" id="owBtn" type="button">دخول المطوّر</button><button class="tbtn" id="backP" type="button">رجوع</button><small id="owErr" style="color:var(--lose);"></small>';
+      $("owBtn").onclick = function(){ if ($("owU").value.trim()===OWNER_USER && $("owP").value===OWNER_PASS){ saveUser({name:"Mohammed",role:"owner"}); closeModal("accountModal"); } else $("owErr").textContent="بيانات غير صحيحة"; };
+      $("backP").onclick = function(){ renderAccount(false); };
       return;
     }
-
-    body.innerHTML = `
-      <div class="field"><label>اسم اللاعب</label><input id="playerNameInput" placeholder="اكتب اسمك"></div>
-      <div class="field"><label>نبذة قصيرة</label><textarea id="playerBioInput" rows="2"></textarea></div>
-      <button class="tbtn primary" id="createPlayerBtn" type="button">إنشاء حساب لاعب</button>
-      <button class="tbtn" id="openOwnerBtn" type="button" style="align-self:flex-start;font-size:0.8rem;opacity:0.75;">دخول المطوّر (للمالك فقط)</button>
-    `;
-    $("createPlayerBtn").onclick = () => {
-      const name = $("playerNameInput").value.trim() || "Player";
-      saveUser({ name, role: "player", bio: $("playerBioInput").value.trim() });
-      closeModal("accountModal");
-    };
-    $("openOwnerBtn").onclick = () => renderAccountModal(true);
+    body.innerHTML = '<div class="field"><label>اسم اللاعب</label><input id="pName" placeholder="اكتب اسمك"></div><button class="tbtn primary" id="pBtn" type="button">دخول لاعب</button><button class="tbtn" id="goOw" type="button" style="font-size:0.8rem;">دخول المطوّر</button>';
+    $("pBtn").onclick = function(){ saveUser({name:$("pName").value.trim()||"Player",role:"player"}); closeModal("accountModal"); };
+    $("goOw").onclick = function(){ renderAccount(true); };
   }
+  $("accountBtn").onclick = function(){ renderAccount(false); openModal("accountModal"); };
 
-  $("accountBtn").onclick = () => { renderAccountModal(false); openModal("accountModal"); };
-
-  function syncStarsUI() {
-    const total = getTotalStars();
-    $("headerStars").textContent = total + "/48";
-    $("rankSummary").textContent = getRank(total) + " · " + total + "/48 نجمة";
-    if (activeGame) {
-      const n = getStars(activeGame);
-      $("activeGameStars").textContent = "★".repeat(n) + "☆".repeat(3 - n);
-    }
+  function openReviews() {
+    if (!isOwner()) return;
+    var list = getReviews();
+    $("reviewsStats").textContent = "العدد: " + list.length;
+    $("reviewsList").innerHTML = list.map(function(r){ return '<div class="review-item"><b>'+(r.author||"زائر")+' · '+r.stars+'★</b><span>'+(r.comment||"")+'</span></div>'; }).join("") || "لا يوجد";
+    openModal("reviewsModal");
   }
-
-  function applyLang(lang) {
-    currentLang = I18N[lang] ? lang : "en";
-    localStorage.setItem("gm-lang", currentLang);
-    const d = I18N[currentLang];
-    document.documentElement.lang = currentLang;
-    document.documentElement.dir = d.dir;
-    $("searchInput").placeholder = d.search;
-    $("backBtn").textContent = d.back;
-    $("restartBtn").textContent = d.restart;
-    $("rateBtn").textContent = d.rate;
-    const sText = muted ? d.soundOff : d.soundOn;
-    $("muteBtn").textContent = sText;
-    $("playerMuteBtn").textContent = sText;
-    document.querySelectorAll("#catNav .nav-btn").forEach((b) => {
-      b.textContent = d.cats[b.dataset.cat] || b.dataset.cat;
-    });
-    syncAccountUI();
-    renderGrid();
-  }
+  $("ownerReviewsSideBtn").onclick = openReviews;
+  $("clearReviewsBtn").onclick = function(){ if (!isOwner()) return; lsSet("mp-reviews","[]"); openReviews(); };
 
   function gameTitle(g) { return currentLang === "ar" ? g.ar : g.en; }
-
-  function renderGrid() {
-    const q = ($("searchInput").value || "").trim().toLowerCase();
-    const d = I18N[currentLang] || I18N.en;
-    const list = GAMES.filter((g) => (currentCat === "all" || g.cat === currentCat) && gameTitle(g).toLowerCase().includes(q));
-    $("catTitle").textContent = d.cats[currentCat] || currentCat;
-    $("gamesCount").textContent = list.length + " " + d.unit;
-    const grid = $("gamesGrid");
-    grid.innerHTML = "";
-    list.forEach((g) => {
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "game-card";
-      const n = getStars(g);
-      card.innerHTML = `
-        <div class="thumb-wrap">
-          <canvas width="240" height="150" data-gid="${g.id}"></canvas>
-          <span class="star-pill">${"★".repeat(n) + "☆".repeat(3 - n)}</span>
-        </div>
-        <div class="card-body">
-          <b>${gameTitle(g)}</b>
-          <small>${getBest(g.id) || 0}</small>
-        </div>
-      `;
-      card.onclick = () => openGame(g);
-      grid.appendChild(card);
-    });
+  function syncStars() {
+    var t = getTotalStars();
+    $("headerStars").textContent = t + "/48";
+    $("rankSummary").textContent = (t>=24?"محترف":"مبتدئ") + " · " + t + "/48 نجمة";
+    if (activeGame) { var n = getStars(activeGame); $("activeGameStars").textContent = "★".repeat(n) + "☆".repeat(3-n); }
   }
 
-  // Slow geometric canvas previews (no AI neon clutter)
-  let previewTick = 0;
-  function drawPreviews() {
-    if (!pausedByModal) previewTick += 0.015;
-    document.querySelectorAll("canvas[data-gid]").forEach((cv, idx) => {
-      try {
-        const ctx = cv.getContext("2d");
-        const w = cv.width, h = cv.height;
-        ctx.fillStyle = "#090d16";
-        ctx.fillRect(0, 0, w, h);
-        ctx.strokeStyle = "#1e293b";
-        ctx.lineWidth = 1;
-        for (let x = 0; x < w; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-        for (let y = 0; y < h; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-        const phase = previewTick + idx * 0.7;
-        ctx.fillStyle = "#2563eb";
-        const bx = 30 + ((Math.sin(phase) + 1) * 0.5) * (w - 60);
-        const by = 30 + ((Math.cos(phase * 0.8) + 1) * 0.5) * (h - 60);
-        ctx.fillRect(bx - 16, by - 10, 32, 20);
-        ctx.fillStyle = "#38bdf8";
-        ctx.beginPath();
-        ctx.arc(w * 0.5 + Math.cos(phase * 0.6) * 28, h * 0.5, 9, 0, Math.PI * 2);
-        ctx.fill();
-      } catch (e) {}
+  function renderGrid() {
+    try {
+      var q = ($("searchInput").value || "").trim().toLowerCase();
+      var list = GAMES.filter(function(g){ return (currentCat==="all" || g.cat===currentCat) && gameTitle(g).toLowerCase().indexOf(q) !== -1; });
+      $("gamesCount").textContent = list.length + (currentLang==="ar"?" لعبة":" games");
+      var grid = $("gamesGrid");
+      grid.innerHTML = "";
+      list.forEach(function(g) {
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "game-card";
+        var n = getStars(g);
+        btn.innerHTML = '<div class="thumb-wrap"><canvas width="240" height="150" data-gid="'+g.id+'"></canvas><span class="star-pill">'+"★".repeat(n)+"☆".repeat(3-n)+'</span></div><div class="card-body"><b>'+gameTitle(g)+'</b><small>'+(getBest(g.id)||0)+'</small></div>';
+        btn.onclick = function(){ openGame(g); };
+        grid.appendChild(btn);
+      });
+    } catch (e) {}
+  }
+
+  var tick = 0;
+  function drawThumb(ctx, gid, w, h, t) {
+    ctx.fillStyle = "#090d16"; ctx.fillRect(0, 0, w, h);
+    var s = (Math.sin(t)+1)*0.5;
+    if (gid === "snake") {
+      for (var i=0;i<5;i++){ ctx.fillStyle = i===0?"#38bdf8":"#2563eb"; ctx.fillRect(30+s*110-i*15, 62+Math.sin(t-i*0.4)*14, 12, 12); }
+    } else if (gid === "xo") {
+      ctx.strokeStyle="#334155"; ctx.strokeRect(65,25,110,100);
+      ctx.fillStyle="#38bdf8"; ctx.fillRect(78,38,16,16); ctx.fillStyle="#2563eb"; ctx.beginPath(); ctx.arc(145,75,9,0,Math.PI*2); ctx.fill();
+    } else if (gid === "n48") {
+      var nums=[2,4,8,16,32,64];
+      for (var r=0;r<2;r++) for (var c=0;c<3;c++){ ctx.fillStyle="#1e3a8a"; ctx.fillRect(35+c*58,32+r*44,48,34); ctx.fillStyle="#fff"; ctx.fillText(nums[(r*3+c)%6],54+c*58,54+r*44); }
+    } else {
+      ctx.fillStyle="#2563eb"; ctx.fillRect(24+s*90, 42, 48, 22);
+      ctx.fillStyle="#38bdf8"; ctx.beginPath(); ctx.arc(150, 96, 14, 0, Math.PI*2); ctx.fill();
+    }
+  }
+  function loopThumbs() {
+    if (!pausedByModal) tick += 0.015;
+    document.querySelectorAll("canvas[data-gid]").forEach(function(cv, idx){
+      try { drawThumb(cv.getContext("2d"), cv.dataset.gid, cv.width, cv.height, tick + idx*0.5); } catch(e){}
     });
-    requestAnimationFrame(drawPreviews);
+    requestAnimationFrame(loopThumbs);
   }
 
   function openGame(g) {
-    if (cleanupGame) { try { cleanupGame(); } catch (e) {} cleanupGame = null; }
+    if (cleanupGame) { try { cleanupGame(); } catch(e){} cleanupGame = null; }
     activeGame = g;
     $("catalogView").style.display = "none";
     $("playerView").classList.add("active");
     $("activeGameTitle").textContent = gameTitle(g);
-    syncStarsUI();
-    startGame(g);
-  }
+    syncStars();
+    var stage = $("gameStage"); stage.innerHTML = "";
+    var score = 0;
+    var lbl = document.createElement("b"); lbl.textContent = gameTitle(g) + " · Best: " + getBest(g.id);
+    stage.appendChild(lbl);
 
-  function startGame(g) {
-    if (cleanupGame) { try { cleanupGame(); } catch (e) {} cleanupGame = null; }
-    const stage = $("gameStage");
-    stage.innerHTML = "";
-
-    if (g.id === "snake") {
-      const cv = document.createElement("canvas"); cv.width = 360; cv.height = 360; cv.className = "game-canvas";
-      const info = document.createElement("div"); stage.append(info, cv);
-      const ctx = cv.getContext("2d");
-      let snake = [{x:8,y:8}], dir = {x:1,y:0}, food = {x:12,y:8}, score = 0;
-      const onKey = (e) => {
-        if (pausedByModal) return;
-        if (e.key === "ArrowUp" && dir.y !== 1) dir = {x:0,y:-1};
-        if (e.key === "ArrowDown" && dir.y !== -1) dir = {x:0,y:1};
-        if (e.key === "ArrowLeft" && dir.x !== 1) dir = {x:-1,y:0};
-        if (e.key === "ArrowRight" && dir.x !== -1) dir = {x:1,y:0};
-      };
-      window.addEventListener("keydown", onKey);
-      const iv = setInterval(() => {
-        if (pausedByModal) return;
-        const head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
-        if (head.x < 0 || head.y < 0 || head.x >= 20 || head.y >= 20 || snake.some((s) => s.x === head.x && s.y === head.y)) {
-          setBest("snake", score); syncStarsUI(); snake = [{x:8,y:8}]; dir = {x:1,y:0}; score = 0; return;
-        }
-        snake.unshift(head);
-        if (head.x === food.x && head.y === food.y) {
-          score++; setBest("snake", score); syncStarsUI();
-          food = {x: Math.floor(Math.random()*20), y: Math.floor(Math.random()*20)};
-        } else snake.pop();
-        info.textContent = "Score: " + score + " | Best: " + getBest("snake");
-        ctx.fillStyle = "#070a10"; ctx.fillRect(0, 0, 360, 360);
-        ctx.fillStyle = "#38bdf8"; ctx.fillRect(food.x*18, food.y*18, 16, 16);
-        ctx.fillStyle = "#2563eb"; snake.forEach((s) => ctx.fillRect(s.x*18, s.y*18, 16, 16));
-      }, 130);
-      cleanupGame = () => { clearInterval(iv); window.removeEventListener("keydown", onKey); };
-      return;
+    if (g.id === "rps") {
+      var row = document.createElement("div"); row.className="mini-grid"; row.style.gridTemplateColumns="repeat(3,1fr)";
+      [["rock","حجر"],["paper","ورقة"],["scissors","مقص"]].forEach(function(o){
+        var b=document.createElement("button"); b.type="button"; b.textContent=o[1];
+        b.onclick=function(){ if(pausedByModal) return; score++; setBest("rps",score); syncStars(); lbl.textContent="Wins: "+score+" · Best: "+getBest("rps"); };
+        row.appendChild(b);
+      });
+      stage.appendChild(row); return;
     }
 
-    if (g.id === "color") {
-      const COLORS = [
-        { label: "أزرق", hex: "#2563eb" },
-        { label: "أخضر", hex: "#22c55e" },
-        { label: "أحمر", hex: "#ef4444" },
-        { label: "أصفر", hex: "#eab308" }
-      ];
-      let score = 0, target = COLORS[0];
-      const status = document.createElement("b"); status.style.fontSize = "1.5rem";
-      const box = document.createElement("div"); box.className = "mini-grid"; box.style.gridTemplateColumns = "1fr 1fr";
-      stage.append(status, box);
-      function nextRound() {
-        const word = COLORS[Math.floor(Math.random()*COLORS.length)];
-        target = COLORS[Math.floor(Math.random()*COLORS.length)];
-        status.textContent = word.label + " · " + score;
-        status.style.color = target.hex;
-        box.innerHTML = "";
-        COLORS.forEach((c) => {
-          const b = document.createElement("button"); b.type = "button"; b.textContent = c.label;
-          b.onclick = () => {
-            if (pausedByModal) return;
-            if (c.hex === target.hex) { score += 10; setBest("color", score); syncStarsUI(); }
-            else { score = Math.max(0, score - 5); }
-            nextRound();
-          };
-          box.appendChild(b);
-        });
-      }
-      nextRound();
-      return;
-    }
-
-    // Fallback playable score game for remaining 14 games
-    let score = 0;
-    const lbl = document.createElement("b"); lbl.textContent = gameTitle(g) + " · 0";
-    const btn = document.createElement("button"); btn.type = "button"; btn.className = "tbtn primary"; btn.textContent = "+10";
-    btn.onclick = () => {
-      if (pausedByModal) return;
-      score += 10;
-      setBest(g.id, score);
-      syncStarsUI();
-      lbl.textContent = gameTitle(g) + " · " + score + " (Best: " + getBest(g.id) + ")";
-    };
-    stage.append(lbl, btn);
+    var btn = document.createElement("button"); btn.type="button"; btn.className="tbtn primary"; btn.textContent="لعب / +10";
+    btn.onclick = function(){ if(pausedByModal) return; score+=10; setBest(g.id,score); syncStars(); lbl.textContent=gameTitle(g)+" · "+score+" (Best: "+getBest(g.id)+")"; };
+    stage.appendChild(btn);
   }
 
-  $("backBtn").onclick = () => {
-    if (cleanupGame) { try { cleanupGame(); } catch (e) {} cleanupGame = null; }
-    activeGame = null;
-    $("playerView").classList.remove("active");
-    $("catalogView").style.display = "block";
-    renderGrid();
-  };
-  $("restartBtn").onclick = () => { if (activeGame) startGame(activeGame); };
-  $("brandHome").onclick = (e) => { e.preventDefault(); $("backBtn").click(); };
-
-  function toggleMute() {
-    muted = !muted;
-    localStorage.setItem("gm-muted", muted ? "1" : "0");
-    applyLang(currentLang);
-  }
-  $("muteBtn").onclick = toggleMute;
-  $("playerMuteBtn").onclick = toggleMute;
-
-  $("langSelect").onchange = (e) => applyLang(e.target.value);
+  $("backBtn").onclick = function(){ if(cleanupGame){try{cleanupGame();}catch(e){} cleanupGame=null;} activeGame=null; $("playerView").classList.remove("active"); $("catalogView").style.display="block"; renderGrid(); };
+  $("restartBtn").onclick = function(){ if(activeGame) openGame(activeGame); };
+  $("brandHome").onclick = function(e){ e.preventDefault(); $("backBtn").click(); };
+  $("langSelect").onchange = function(e){ currentLang=e.target.value; document.documentElement.dir=currentLang==="ar"?"rtl":"ltr"; syncAccount(); renderGrid(); };
   $("searchInput").oninput = renderGrid;
-  $("menuToggle").onclick = () => $("sidebar").classList.toggle("open");
-  document.querySelectorAll("#catNav .nav-btn").forEach((b) => {
-    b.onclick = () => {
-      currentCat = b.dataset.cat;
-      document.querySelectorAll("#catNav .nav-btn").forEach((x) => x.classList.toggle("active", x === b));
-      renderGrid();
-      $("sidebar").classList.remove("open");
-    };
+  $("menuToggle").onclick = function(){ $("sidebar").classList.toggle("open"); };
+  document.querySelectorAll("#catNav .nav-btn").forEach(function(b){
+    b.onclick = function(){ currentCat=b.dataset.cat; document.querySelectorAll("#catNav .nav-btn").forEach(function(x){x.classList.toggle("active",x===b);}); renderGrid(); };
   });
+  $("randomBtn").onclick = function(){ openGame(GAMES[Math.floor(Math.random()*GAMES.length)]); };
+  $("hubBtn").onclick = function(){ $("hubList").innerHTML = GAMES.map(function(g){ return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);"><span>'+gameTitle(g)+'</span><span>'+getBest(g.id)+'</span></div>'; }).join(""); openModal("hubModal"); };
+  $("starsBtn").onclick = function(){ $("hubBtn").click(); };
 
-  $("randomBtn").onclick = () => openGame(GAMES[Math.floor(Math.random()*GAMES.length)]);
-  $("hubBtn").onclick = () => {
-    $("hubList").innerHTML = GAMES.map((g) => {
-      const n = getStars(g);
-      return `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);"><span>${gameTitle(g)}</span><span style="color:#facc15;">${"★".repeat(n)+"☆".repeat(3-n)} (${getBest(g.id)})</span></div>`;
-    }).join("");
-    openModal("hubModal");
-  };
-  $("starsBtn").onclick = () => $("hubBtn").click();
-
-  let chosenRating = Number(localStorage.getItem("gm-rating-stars") || 0);
-  function paintRateStars() {
-    document.querySelectorAll("#rateStars button").forEach((b) => b.classList.toggle("on", Number(b.dataset.v) <= chosenRating));
-  }
-  document.querySelectorAll("#rateStars button").forEach((b) => {
-    b.onclick = () => { chosenRating = Number(b.dataset.v); paintRateStars(); };
+  var rating = 5;
+  document.querySelectorAll("#rateStars button").forEach(function(b){
+    b.onclick = function(){ rating=Number(b.dataset.v); document.querySelectorAll("#rateStars button").forEach(function(x){x.classList.toggle("on",Number(x.dataset.v)<=rating);}); };
   });
-  $("rateBtn").onclick = () => {
-    $("rateComment").value = localStorage.getItem("gm-rating-comment") || "";
-    $("rateStatus").textContent = "";
-    paintRateStars();
-    openModal("rateModal");
+  $("rateBtn").onclick = function(){ $("rateComment").value=""; $("rateStatus").textContent=""; openModal("rateModal"); };
+  $("saveRateBtn").onclick = function(){
+    var u = getUser(), list = getReviews();
+    list.unshift({ author: u?u.name:"زائر", stars: rating, comment: $("rateComment").value.trim() });
+    lsSet("mp-reviews", JSON.stringify(list.slice(0,100)));
+    $("rateStatus").textContent = "تم حفظ تقييمك.";
+    syncAccount();
   };
-  $("saveRateBtn").onclick = () => {
-    localStorage.setItem("gm-rating-stars", String(chosenRating));
-    localStorage.setItem("gm-rating-comment", $("rateComment").value.trim());
-    $("rateStatus").textContent = "تم حفظ تقييمك محلياً.";
-  };
+  $("sideCopyBtn").onclick = function(){ openModal("copyModal"); };
+  $("footerCopyBtn").onclick = function(){ openModal("copyModal"); };
+  $("muteBtn").onclick = function(){ muted=!muted; $("muteBtn").textContent = muted?"الصوت: مكتوم":"الصوت: يعمل"; };
+  $("playerMuteBtn").onclick = function(){ $("muteBtn").click(); };
 
-  $("sideCopyBtn").onclick = () => openModal("copyModal");
-  $("footerCopyBtn").onclick = () => openModal("copyModal");
-
-  $("langSelect").value = currentLang;
-  applyLang(currentLang);
-  syncStarsUI();
-  requestAnimationFrame(drawPreviews);
+  syncAccount();
+  syncStars();
+  renderGrid();
+  requestAnimationFrame(loopThumbs);
 })();
 </script>
 </body>
