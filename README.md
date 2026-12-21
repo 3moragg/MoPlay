@@ -1,37 +1,27 @@
-# MoPlay — Games by Coder 3mora
+# Games By Coder Mohammed
 
-Five light and fun games on a single page, playable on phone and computer right in your browser. The games are in Arabic.
+A browser-based HTML5 games portal created by **Mohammed** (`3mora` / `@a.m.i00`), designed with a calm blue-and-dark layout and right-to-left (RTL) Arabic support alongside multi-language switching.
 
-### [▶️ Play Now](https://3moragg.github.io/MoPlay/)
+## Included Files
 
-## Games
+* `index.html`: Self-contained portal featuring the top bar, category sidebar, 16-game grid, theater player view, account/profile modal, ratings, achievements hub, and copyright modal.
 
-| Game | How it works |
-|---|---|
-| Snake | Eat apples and avoid the walls, rocks and your own tail |
-| Laundry Basket | Catch the clothes before they hit the ground |
-| Who Wants to Be a Millionaire? | 15 questions from easy to hard, with lifelines |
-| Rock Paper Scissors | First to 5 points wins |
-| Tic-Tac-Toe | Play against the computer or a friend |
+* `README.md`: Project overview, setup notes, and deployment instructions.
 
-## Features
+## Key Features
 
-- Touch and keyboard controls
-- Three difficulty levels in Snake, Laundry Basket and Millionaire
-- Customizable snake color, shape and speed
-- Sound effects that can be turned off
+* **16 Playable Games:** Includes *Snake*, *Laundry Catch*, *Millionaire*, *RPS*, *Tic-Tac-Toe*, *2048*, *Color Match*, and more, with local `localStorage` persistence for high scores and stars (`0/48`).
 
-## Controls
+* **Language & Direction Switching:** Switch between Arabic (`RTL`), English (`LTR`), and additional portal languages from the header selector.
 
-| Game | Controls |
-|---|---|
-| Snake | Arrow keys, WASD or swipe. Space to pause |
-| Laundry Basket | Drag with finger or mouse, ← → or A and D. Space to pause |
-| Millionaire | Tap or keys 1 to 4 |
-| Rock Paper Scissors | Tap or keys 1 to 3 |
+* **Player Profiles & Owner-Only Developer Login:** Players can create and edit their name, bio, and avatar, while developer access is separated behind owner credentials.
 
-## Developer
+* **Modal Background Lock:** Pauses background interaction and active gameplay while modals (login, ratings, achievements, copyright) are open.
 
-- **Discord:** [@a.m.i00](https://discord.com/users/879299656708915250)
-- **Instagram:** [@_m8pa](https://www.instagram.com/_m8pa/)
-- **Website:** [@_3mora](https://3moragg.github.io/)
+* **Developer Links:** [Portal](https://3moragg.github.io/) · [GitHub](https://github.com/3moragg)
+
+## Running & Deployment
+
+1. Open `index.html` directly in a browser, or upload it to your GitHub Pages repository (`3moragg.github.io`).
+
+2. To update the default owner credentials, edit `OWNER_USER` and `OWNER_PASS` in `index.html`. For production security, pair authentication with a backend provider.
